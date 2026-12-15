@@ -2,7 +2,17 @@
 
 A small Windows automation: every **screenshot or screen recording** I make on my PC shows up in my **Android phone's Gallery** by itself, with nothing to click. If the phone can't be reached, a **backup copy goes to Google Drive**.
 
-I built it with the help of Claude (AI) because I record my screen a lot on my laptop and kept sending the files to my phone by hand.
+## Why I built it
+
+I record my laptop screen a lot: mostly my work sessions with AI (Claude), so I can watch later exactly how something was built and redo it myself. But I watch and share things mostly **on my phone**, not on my laptop.
+
+Getting those recordings onto my phone was slow and annoying:
+
+- **Phone Link** shows my phone on my PC, but it's mainly made for phone → PC. Sending files **PC → phone** meant opening folders and dragging files by hand, one by one.
+- I kept forgetting to do it, so recordings piled up on the laptop. At one point I had to ask Claude to find every screen recording since a certain date and move them all to my phone in one go.
+- Big videos sometimes failed halfway, and I only noticed later.
+
+So I wanted it to happen **by itself**: I make a capture on the PC, and a minute later it's in my phone's Gallery, with nothing to click and nothing to remember. I built this script with the help of Claude, and added a **Google Drive backup** for when the phone isn't connected, so no capture is ever lost.
 
 *Version française : [LISEZ-MOI.txt](LISEZ-MOI.txt)*
 
