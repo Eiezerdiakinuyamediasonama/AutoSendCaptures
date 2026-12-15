@@ -1,0 +1,80 @@
+ENVOI AUTOMATIQUE DES CAPTURES DU PC VERS LE SAMSUNG S23
+=========================================================
+
+A QUOI CA SERT
+--------------
+Quand vous faites une capture d'ecran (image) ou un enregistrement d'ecran
+(video) sur le PC, le fichier est copie automatiquement sur le S23 et apparait
+dans la Galerie. Vous n'avez rien a faire.
+
+COMMENT CA MARCHE, ETAPE PAR ETAPE
+----------------------------------
+1. Au demarrage de votre session Windows, la tache planifiee "AutoSendCaptures"
+   lance le script AutoSendCaptures.ps1 en arriere-plan (fenetre cachee).
+
+2. Toutes les 20 secondes, le script regarde le dossier des captures :
+   C:\Users\VOTRE_NOM\Videos\Captures
+
+3. Il cherche les nouveaux fichiers .mp4 (videos) et .png (images) qu'il
+   n'a pas encore envoyes.
+
+4. Il attend que le fichier soit TERMINE : la taille ne doit plus changer
+   et le dernier ecriture doit dater de plus de 30 secondes. Cela evite
+   d'envoyer un enregistrement encore en cours.
+
+5. Il copie le fichier sur le S23 grace a Phone Link. Phone Link montre le
+   stockage du telephone comme un dossier du PC :
+   C:\Users\VOTRE_NOM\CrossDevice\NOM_DU_TELEPHONE\storage
+   - Videos  -> DCIM\Screen recordings
+   - Images  -> DCIM\Screenshots
+   Ces deux dossiers sont lus par la Galerie Samsung.
+
+6. Il compare la taille de la copie avec celle de l'original. Si elle est
+   identique, le fichier est note comme envoye (fichier sent.txt). Sinon, il
+   reessaie au tour suivant.
+
+CE QUI SE PASSE DANS LES CAS PARTICULIERS
+-----------------------------------------
+- Le S23 n'est pas connecte a Phone Link : le script attend, ne fait rien
+  d'autre, et envoie les fichiers des que le telephone est de nouveau connecte.
+- Le PC est eteint : rien ne se passe. Les fichiers faits pendant ce temps
+  seront envoyes au prochain demarrage, tant qu'ils sont dans le dossier.
+- Les fichiers deja presents au premier lancement ont ete ignores, pour ne pas
+  envoyer des dizaines de Go d'un coup.
+- Les originaux restent sur le PC. Rien n'est supprime.
+- Une capture supprimee avant l'envoi n'est pas envoyee.
+
+CE QUE CA NE FAIT PAS
+---------------------
+- Aucun token Claude n'est utilise. C'est un script Windows (PowerShell) qui
+  tourne seul. Claude n'a pas besoin d'etre ouvert.
+- Aucun envoi sur internet : tout passe par Phone Link, en local.
+- Dans l'autre sens (telephone vers PC), rien n'est fait.
+
+FICHIERS DE CE DOSSIER
+----------------------
+AutoSendCaptures.ps1 : le script
+sent.txt             : la liste des fichiers deja traites
+log.txt              : le journal (un ligne par envoi ou erreur)
+LISEZ-MOI.txt        : ce fichier
+
+COMMANDES UTILES (a taper dans PowerShell)
+------------------------------------------
+Voir si c'est actif :
+  Get-ScheduledTask AutoSendCaptures
+
+Arreter pour de bon :
+  Unregister-ScheduledTask -TaskName AutoSendCaptures -Confirm:$false
+
+Arreter temporairement :
+  Stop-ScheduledTask -TaskName AutoSendCaptures
+
+Relancer :
+  Start-ScheduledTask -TaskName AutoSendCaptures
+
+Renvoyer un fichier : retirer sa ligne dans sent.txt (le script le reprendra).
+
+POUR MODIFIER LE COMPORTEMENT
+-----------------------------
+Dossier surveille, dossiers de destination, delai de 30 s et intervalle de
+20 s : lignes au debut de AutoSendCaptures.ps1.
