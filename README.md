@@ -16,6 +16,10 @@ So I wanted it to happen **by itself**: I make a capture on the PC, and a minute
 
 *Version française : [LISEZ-MOI.txt](LISEZ-MOI.txt)*
 
+<img src="docs/phone-link-settings.jpg" width="600" alt="Phone Link settings on the PC, connected to my Android phone">
+
+*Phone Link on my PC, connected to my phone. The script uses this connection: Phone Link shows the phone's storage as a folder on the PC, and the script copies each new capture into it.*
+
 ## What it does
 
 1. Starts by itself when I log in to Windows (Task Scheduler), hidden in the background.
